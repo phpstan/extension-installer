@@ -33,7 +33,7 @@ done_step
 step "Composer 2"
 if ! command -v composer >/dev/null 2>&1; then
 	tmpdir="$(mktemp -d)"
-	curl -fsSL -o "$tmpdir/composer.phar" https://getcomposer.org/download/latest-2.x/composer.phar
+	curl -fsSL --compressed -o "$tmpdir/composer.phar" https://getcomposer.org/download/latest-2.x/composer.phar
 	expected="$(curl -fsSL https://getcomposer.org/download/latest-2.x/composer.phar.sha256)"
 	echo "${expected%% *}  $tmpdir/composer.phar" | sha256sum -c --quiet -
 	sudo install -m 0755 "$tmpdir/composer.phar" /usr/local/bin/composer
